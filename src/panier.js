@@ -31,13 +31,14 @@ function appliquerPromos(montant, codes = []) {
   }, montant);
 }
 
+const SEUIL_LIVRAISON_GRATUITE = 1000;
 // Frais de livraison selon la ville, offerts à partir du seuil
 function fraisLivraison(montant, ville) {
   const frais = fraisParVille[ville];
   if (frais === undefined) {
     throw new Error("Ville non desservie");
   }
-  return montant >= 1000 ? 0 : frais;
+  return montant >= SEUIL_LIVRAISON_GRATUITE ? 0 : frais;
 }
 
 // Total à payer : sous-total, moins les remises, plus la livraison
