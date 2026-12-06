@@ -85,4 +85,13 @@ describe("Panier – calculerTotal et verifierQuantite", () => {
     // Assert
     expect(total).to.equal(1000);
   });
+ 
+  it("TC07 : n'applique RAMADAN20 qu'une seule fois", () => {
+  const ligneTajines = { price: 250, quantity: 2 };
+  const total = calculerTotal([ligneTajines], {
+    ville: "Rabat",
+    codes: ["RAMADAN20", "RAMADAN20"],
+  });
+  expect(total).to.equal(435);
+});
 });
